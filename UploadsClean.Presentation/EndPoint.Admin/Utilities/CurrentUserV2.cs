@@ -8,11 +8,11 @@ namespace EndPoint.Admin.Utilities
 {
     public class CurrentUserV2:ICurrentUserV2
     {
-        private readonly UserManager<ApplicationUser> _userManager;
+        private readonly UserManager<User> _userManager;
         private readonly IGetUserInfoService _getUserInfoService;
         private readonly IHttpContextAccessor _accessor;
 
-        public CurrentUserV2(UserManager<ApplicationUser> userManager, IHttpContextAccessor accessor, IGetUserInfoService getUserInfoService)
+        public CurrentUserV2(UserManager<User> userManager, IHttpContextAccessor accessor, IGetUserInfoService getUserInfoService)
         {
             _accessor = accessor;
             _getUserInfoService = getUserInfoService;
@@ -60,7 +60,7 @@ namespace EndPoint.Admin.Utilities
         }
         public  bool Fill(string UserName)
         {
-            ApplicationUser user = _userManager.FindByNameAsync(UserName).Result;
+            User user = _userManager.FindByNameAsync(UserName).Result;
             List<string> userRoles = (_userManager.GetRolesAsync(user).Result).ToList();
             
 

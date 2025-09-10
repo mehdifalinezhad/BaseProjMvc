@@ -12,12 +12,12 @@ namespace EndPoint.Admin.Controllers
 {
 	public class ManageUserController : Controller
 	{
-		private readonly UserManager<ApplicationUser> _userManager;
+		private readonly UserManager<User> _userManager;
 		private readonly RoleManager<IdentityRole> _roleManager;
-		private readonly SignInManager<ApplicationUser> _signInManager;
+		private readonly SignInManager<User> _signInManager;
 		private readonly IToastNotification notishow;
 
-		public ManageUserController(UserManager<ApplicationUser> userManager, RoleManager<IdentityRole> roleManager, IToastNotification notishow, SignInManager<ApplicationUser> signInManager)
+		public ManageUserController(UserManager<User> userManager, RoleManager<IdentityRole> roleManager, IToastNotification notishow, SignInManager<User> signInManager)
 		{
 			_userManager = userManager;
 			_roleManager = roleManager;
@@ -49,7 +49,7 @@ namespace EndPoint.Admin.Controllers
 		[HttpPost]
 		public async Task<IActionResult> AddUser(UserModel UsertoAdd)
 		{
-			ApplicationUser userdto = ModelToDto.UserModelToDto(UsertoAdd);
+			User userdto = ModelToDto.UserModelToDto(UsertoAdd);
 
 			var userModel = await _userManager.FindByNameAsync(userdto.FarsiFirstName);
 			if (userModel == null)
@@ -93,7 +93,7 @@ namespace EndPoint.Admin.Controllers
 
 				return RedirectToAction(nameof(AddUser));
 			}
-			ApplicationUser _user = ModelToDto.UserSignInModelToDto(sign);
+			User _user = ModelToDto.UserSignInModelToDto(sign);
 			var checkOut = _signInManager.PasswordSignInAsync(_user, _user.Password, true, true);
 
 

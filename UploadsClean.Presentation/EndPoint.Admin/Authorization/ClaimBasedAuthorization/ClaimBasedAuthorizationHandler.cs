@@ -7,11 +7,11 @@ namespace EndPoint.Admin.Authorization.ClaimBasedAuthorization
 {
     public class ClaimBasedAuthorizationHandler : AuthorizationHandler<ClaimBasedAuthorizationRequirement>
     {
-        private readonly SignInManager<ApplicationUser> _signInManager;
+        private readonly SignInManager<User> _signInManager;
         private readonly IClaimBasedAuthorizationUtilities _utilities;
         private readonly IHttpContextAccessor _httpContextAccessor;
 
-        public ClaimBasedAuthorizationHandler(SignInManager<ApplicationUser> signInManager, IClaimBasedAuthorizationUtilities utilities, IHttpContextAccessor httpContextAccessor)
+        public ClaimBasedAuthorizationHandler(SignInManager<User> signInManager, IClaimBasedAuthorizationUtilities utilities, IHttpContextAccessor httpContextAccessor)
         {
             _signInManager = signInManager;
             _utilities = utilities;

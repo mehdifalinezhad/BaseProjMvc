@@ -14,9 +14,9 @@ namespace EndPoint.Admin.Utilities
 {
 	public static class ModelToDto
 	{
-         public static ApplicationUser UserModelToDto(UserModel user)
+         public static User UserModelToDto(UserModel user)
 		{
-			ApplicationUser userdto = new ApplicationUser() {
+			User userdto = new User() {
 				FarsiFirstName = user.FarsiFirstName,
 				Password = user.Password,
 				FarsiLastName = user.FarsiLastName,
@@ -30,9 +30,9 @@ namespace EndPoint.Admin.Utilities
 		}
 
 
-		public static ApplicationUser UserSignInModelToDto(SignInmodelv user)
+		public static User UserSignInModelToDto(SignInmodelv user)
 		{
-			ApplicationUser userdto = new ApplicationUser()
+			User userdto = new User()
 			{
 				
 				UserName = user.Username,

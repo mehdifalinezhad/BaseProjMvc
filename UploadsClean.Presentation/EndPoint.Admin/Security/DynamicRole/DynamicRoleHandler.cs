@@ -16,11 +16,11 @@ namespace EndPoint.Admin.Security.DynamicRole
         private readonly ICommonUtilities _utilities;
         private readonly IMemoryCache _memoryCache;
         private readonly IDataProtector _protectorToken;
-        private readonly SignInManager<ApplicationUser> _signInManager;
-        private readonly UserManager<ApplicationUser> _userManager;
+        private readonly SignInManager<User> _signInManager;
+        private readonly UserManager<User> _userManager;
        // private readonly AppDbContext _dbContext;
 
-        public DynamicRoleHandler(IHttpContextAccessor contextAccessor, ICommonUtilities utilities, IDataProtectionProvider dataProtectionProvider, SignInManager<ApplicationUser> signInManager, UserManager<ApplicationUser> userManager/*, AppDbContext appDbContext*/)
+        public DynamicRoleHandler(IHttpContextAccessor contextAccessor, ICommonUtilities utilities, IDataProtectionProvider dataProtectionProvider, SignInManager<User> signInManager, UserManager<User> userManager/*, AppDbContext appDbContext*/)
         {
             _contextAccessor = contextAccessor;
             _utilities = utilities;

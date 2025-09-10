@@ -14,4 +14,12 @@
     <PackageReference Include="NToastNotify" Version="8.0.0" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="MiddleWare\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\UploadsClean.Persistence\UploadsClean.Persistence.csproj" />
+  </ItemGroup>
+
 </Project>

@@ -63,7 +63,7 @@ var builder = WebApplication.CreateBuilder(args);
 
     builder.Services.AddDbContext<AppDbContext>();
 
-    builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options => options.SignIn.RequireConfirmedAccount = false)
+    builder.Services.AddIdentity<User, IdentityRole>(options => options.SignIn.RequireConfirmedAccount = false)
                  .AddDefaultTokenProviders()
                  .AddEntityFrameworkStores<AppDbContext>();
 
